@@ -395,7 +395,7 @@ function productForm(x,i){
  const f=(k,l,t='text',a='')=>field(k,l,x[k],t,a);
  return '<article class="item"><section class="block goods">'+heading('product','제품정보 <span class="seq">'+i+'</span>'+btn('제품 삭제','removeItem(this)','remove'))+
  '<div class="fields">'+choose('prod','제품군',prod,Object.keys(prefixes))+'<label class="modelLabel">모델<div class="modelbox"><b>'+esc(pre)+'</b><input aria-label="모델 뒷부분" name="tail" value="'+esc(modelTail(x.model,pre))+'" placeholder="모델 뒷부분" autocomplete="off"></div></label>'+
- choose('care','관리방식',care,['방문','셀프'])+choose('cycle','방문주기',cy,['4개월','6개월','12개월','무방문'])+choose('ob','의무개월',x.ob,periods)+choose('term','약정개월',x.term,periods)+f('fee','월 렌탈료 (원)','number','min="0"')+f('pay','납부정보')+f('id','구독계약번호')+f('state','계약상태',uniq([...states,x.state]))+f('plan','설치예정일','date')+f('confirmed','계약확정일','date')+f('end','계약종료일','date')+f('prev','이전계약번호')+f('oldEx','기존 만기일','date')+'</div></section>'+
+ choose('care','관리방식',care,['방문','셀프'])+choose('cycle','방문주기',cy,['2개월','4개월','6개월','12개월','무방문'])+choose('ob','의무개월',x.ob,periods)+choose('term','약정개월',x.term,periods)+f('fee','월 렌탈료 (원)','number','min="0"')+f('pay','납부정보')+f('id','구독계약번호')+f('state','계약상태',uniq([...states,x.state]))+f('plan','설치예정일','date')+f('confirmed','계약확정일','date')+f('end','계약종료일','date')+f('prev','이전계약번호')+f('oldEx','기존 만기일','date')+'</div></section>'+
  '<section class="block performance">'+heading('sales','실적정보')+'<div class="fields">'+f('kind','영업유형',kinds)+choose('group','만기일 없는 교체구독',x.group,['선만기','만기 전 교체','당월만기','기기변경'],'분류 선택')+f('memo','비고')+'</div><div class="calc"></div></section></article>'
 }
 let receiptOld=null;
